@@ -1,0 +1,429 @@
+/* ========= Reset + Variables ========= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root{
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --primary: #2563eb;
+  --primary-2: #1d4ed8;
+  --ring: rgba(37,99,235,.12);
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+  --radius: 14px;
+}
+
+/* ========= Base ========= */
+html,body{ height:100%; }
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+
+/* Centrado de páginas “card” por defecto (login/resultado/quiz si quieres) */
+.page-center{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ========= Tarjetas, títulos y texto ========= */
+.card{
+  width: 100%;
+  max-width: 720px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.card h1,.card h2,.card h3{ line-height: 1.2; margin-bottom: .6rem; }
+h1{ font-size: 1.6rem; }
+h2{ font-size: 1.25rem; }
+h3{ font-size: 1.05rem; }
+.muted{ color: var(--muted); }
+
+/* ========= Botones y enlaces ========= */
+.btn{
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  padding: .65rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.btn:hover{ filter: brightness(.98); }
+
+.btn.primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color:#fff; border-color: transparent;
+}
+
+/* Fila de acciones */
+.actions{ display:flex; gap:.75rem; flex-wrap: wrap; margin-top: 1rem; }
+
+/* ========= Formularios ========= */
+form{ display: grid; gap: .9rem; }
+label{ font-weight: 600; font-size: .95rem; color: var(--text); }
+.input, input[type="text"], input[type="email"], input[type="password"]{
+  width: 100%;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  transition: box-shadow .15s, border-color .15s;
+}
+input:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* ========= Alertas/Mensajes ========= */
+.alert{
+  padding: .8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid #fee2e2;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: .95rem;
+}
+
+/* ========= LOGIN (auth) ========= */
+.auth-bg{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: url("../images/fondo.jpg") center/cover no-repeat fixed;
+  backdrop-filter: blur(3px);
+}
+
+.auth-card{
+  width: 100%;
+  max-width:450px;
+  background: rgba(255,255,255,.9);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+  padding: 22px;
+}
+.auth-brand{ text-align:center; margin-bottom: .8rem; }
+.auth-brand .logo{
+  width: 56px; height: 56px; margin: 0 auto .5rem;
+  display:grid; place-items:center;
+  border-radius: 14px; color:#fff; font-weight:700; font-size:20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 8px 20px rgba(37,99,235,.28);
+}
+.auth-sub{ color: var(--muted); font-size: .95rem; }
+
+/* ========= Dashboard ========= */
+.dashboard-container{
+  width: 100%;
+  max-width: 760px;
+  margin: 28px auto;
+  padding: 0 20px;
+}
+.dashboard-container .card{ padding: 24px; }
+.dash-links{ list-style: none; padding: 0; margin: .4rem 0 0; }
+.dash-links li{ margin: .5rem 0; }
+.badge{
+  display:inline-block; padding:.25rem .5rem;
+  border-radius: 999px; background:#eff6ff; color: var(--primary);
+  font-size:.85rem; border: 1px solid #dbeafe;
+}
+
+/* ========= Quiz ========= */
+.options{ display:grid; gap:.5rem; margin:.7rem 0; }
+.option{
+  display:flex; align-items:center; gap:.5rem;
+  padding:.65rem .75rem; border:1px solid var(--line);
+  border-radius:10px; background:#fff;
+}
+.option input{ transform: scale(1.1); }
+
+/* ========= Utilidades ========= */
+.center{ text-align:center; }
+.mt-1{ margin-top:.5rem; } .mt-2{ margin-top:1rem; }
+.mb-1{ margin-bottom:.5rem; } .mb-2{ margin-bottom:1rem; }
+
+/* ========= Responsive ========= */
+@media (max-width: 600px){
+  .card{ padding: 18px; }
+  .actions{ gap:.6rem; }
+  .btn{ padding:.6rem .85rem; }
+}
+
+body.dashboard-bg {
+  background: url("../images/fondo.jpg") center/cover no-repeat fixed;
+  background-attachment: fixed;
+}
+/* --- Quiz layout --- */
+.quiz-wrap {
+  max-width: 720px;
+  margin: 4rem auto;
+}
+
+.quiz-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.06);
+  padding: 1.5rem;
+}
+
+.quiz-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.quiz-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Barra de progreso */
+.progress {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress > span {
+  display: block;
+  height: 100%;
+  background: #22c55e; /* verde */
+  width: 0;
+  transition: width .3s ease;
+}
+
+/* Opciones */
+.option {
+  display: block;
+  padding: .9rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  margin: .55rem 0;
+  background: #fff;
+  cursor: pointer;
+}
+.option:hover { border-color: #cbd5e1; }
+.option input { margin-right: .6rem; }
+
+/* ---------- Result styles ---------- */
+.result-status{
+  display:inline-block;
+  padding:.5rem .75rem;
+  border-radius:999px;
+  font-weight:600;
+  font-size:.95rem;
+  margin:.25rem 0 1rem 0;
+}
+.result-status.ok{
+  color:#166534;
+  background:#dcfce7;
+  border:1px solid #bbf7d0;
+}
+.result-status.bad{
+  color:#991b1b;
+  background:#fee2e2;
+  border:1px solid #fecaca;
+}
+/* separador sutil */
+.divider{
+  border:0; border-top:1px solid #e5e7eb; margin:1rem 0;
+}
+
+/* barra de progreso genérica (ya la usas en play) */
+.progress { width:100%; height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden; }
+.progress .bar { height:100%; background:#22c55e; transition:width .25s ease; }
+.progress.big { height:14px; }
+
+/* contenedor de progreso + “x de y” */
+.progress-row{
+  display:flex; align-items:center; gap:12px; margin: .5rem 0 1rem;
+}
+.progress-row span{ font-size:.9rem; color:#475569; }
+
+/* caja de score final */
+.scorebox{
+  background:#f8fafc; border:1px solid #e5e7eb; border-radius:12px; padding:1rem;
+}
+.scorebox .final-text{ margin:.25rem 0 .35rem 0; font-weight:600; }
+.scorebox .tiny{ color:#64748b; font-size:.9rem; margin:0 0 .75rem 0; }
+
+/* Fondo general con imagen centrada y fijo */
+body.bg-app {
+  background: url("../images/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;   /* 👈 en vez de center */
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 4vh;          /* 👈 este empuja la tarjeta hacia arriba */
+}
+
+
+/* Centrar la tarjeta (tanto en login como en quiz/resultados) */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  margin: 2rem auto;
+}
+
+body.bg-app {
+  background: url("../images/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Fondo con imagen difuminada (igual que en login) */
+.auth-bg {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: url('../images/fondo.jpg') center/cover no-repeat fixed;
+}
+.auth-bg::before {            /* blur sobre la imagen */
+  content: "";
+  position: fixed; inset: 0;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Tarjeta reutilizable (igual que login) */
+.card.auth-card {
+  width: 100%;
+  max-width: 420px;           /* mismo ancho del login */
+  background: rgba(255,255,255,.92);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.18);
+}
+
+/* Badge azul “PM” (igual que login) */
+.brand-badge {
+  width: 58px; height: 58px;
+  border-radius: 14px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  margin: -46px auto 10px;    /* sobresale como en login */
+  box-shadow: 0 10px 30px rgba(37,99,235,.35);
+  letter-spacing: .5px;
+}
+
+/* Tipos auxiliares (opcional si ya existen) */
+.muted { color:#6b7280; font-size:.95rem; }
+
+/* Inputs / botón (usa los mismos del login;
+   si no están, copia los estilos de inputs y button que ya tienes) */
+.btn-login {
+  width: 100%;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 0;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-login:hover {
+  background: #1d4ed8;
+}
+
+/* --- Vidas (corazones) --- */
+.lives { display:flex; gap:.35rem; align-items:center; }
+.lives-inline { margin:.5rem 0 0; }
+.heart { font-size: 1.25rem; line-height: 1; filter: drop-shadow(0 1px 0 rgba(0,0,0,.1)); }
+.heart.dead { filter: grayscale(1) opacity(.35); }
+
+/* --- Estructura en play/result --- */
+.quiz-card, .result-card { max-width: 760px; margin: 2rem auto; }
+.quiz-top, .quiz-foot { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+
+.quiz-options .option {
+  display:block; padding:.9rem 1rem; border:1px solid #e5e7eb; border-radius:10px;
+  margin:.65rem 0; background:#fff; cursor:pointer;
+}
+.quiz-options .option:hover { border-color:#c7d2fe; box-shadow: 0 2px 8px rgba(37,99,235,.08); }
+.quiz-options input[type="radio"] { margin-right:.6rem; transform: translateY(1px); }
+
+/* pill correcto/incorrecto */
+.pill { display:inline-block; padding:.45rem .7rem; border-radius:9999px; font-weight:600; }
+.pill.ok { background:#dcfce7; color:#166534; }
+.pill.bad { background:#fee2e2; color:#991b1b; }
+
+/* botones (reutiliza tu .btn y .btn.primary existentes) */
+
+.alert {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+.alert.success {
+  background-color: #e6ffe6;
+  color: #2e7d32;
+}
+.alert.error {
+  background-color: #ffe6e6;
+  color: #c62828;
+}
+
+/* Fondo global para todas las páginas */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* OJO: ruta relativa desde assets/css/styles.css */
+  background: url('../images/fondo.jpg') no-repeat center center fixed !important;
+  background-size: cover !important;
+  background-color: #f0f2f5; /* respaldo por si no carga */
+}
+
+/* Si usas body.auth-bg (login/registro), fuerza el mismo fondo */
+body.auth-bg {
+  background: url('../images/fondo.jpg') no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+.auth-card,
+.quiz-card,
+.result-card,
+.page-center main {
+  width: clamp(340px, 92vw, 480px); /* 👉 Controla el ancho adaptable */
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+
